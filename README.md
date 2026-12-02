@@ -65,17 +65,27 @@ The layout is checked at phone width (390 px) and desktop width (1280 px).
 
 ## Photos
 
-The live site uses Kylie's own photos. They are her property, so they are not in this repo.
-`img/` holds plain placeholders with the same file names and sizes, so a copy of this repo
-shows cat outlines where the photos would be. The page works the same either way.
+The live site uses Kylie's own photos: her at work, and cats she has groomed. They are hers,
+so they are not in this repo. The four files in `img/` are stand-ins with the same names and
+sizes, all from Wikimedia Commons and cropped to fit:
+
+| File | Photo | Author | Licence |
+|---|---|---|---|
+| `kylie-grooming.jpg` | [Brushing a female cat's hair](https://commons.wikimedia.org/wiki/File:Brushing_a_female_cat%27s_hair_-_panoramio.jpg) | Jiaqian AirplaneFan | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
+| `maine-coon-lion-cut.jpg` | [Lion cut tortoiseshell Persian](https://commons.wikimedia.org/wiki/File:Lion_cut_tortoiseshell_Persian.jpg) | liz west | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
+| `ginger-lion-cut.jpg` | [Ginger european cat](https://commons.wikimedia.org/wiki/File:Ginger_european_cat.jpg) | Sebastian Rosa | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| `van-wheel.jpg` | [Grey cat passenger 2021](https://commons.wikimedia.org/wiki/File:Grey_cat_passenger_2021.jpg) | Jeanne Griffin | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+
+The captions and alt text in `index.html` still describe Kylie's photos, since that is the
+page she sees.
 
 ## Files
 
     index.html      the whole site
     favicon.svg     the cat icon in the browser tab
-    img/            placeholder images standing in for the client's photos
+    img/            stand-in photos, credited above
     docs/           screenshots for this README
-    deploy.sh       deploys with the real photos swapped in
+    deploy.sh       deploys with Kylie's photos swapped in
 
 ## Running it
 
@@ -86,8 +96,8 @@ Facebook embeds:
 
 ## Deploying
 
-It is a static site on Vercel. `deploy.sh` copies the site to a temporary folder, puts the
-real photos over the placeholders, and deploys from there, so the photos never pass through
+It is a static site on Vercel. `deploy.sh` copies the site to a temporary folder, puts
+Kylie's photos over the stand-ins, and deploys from there, so her photos never pass through
 git:
 
     PHOTOS_DIR=/path/to/photos ./deploy.sh

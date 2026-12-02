@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Deploy to Vercel with the client's real photos in place of the placeholders in img/.
+# Deploy to Vercel with the client's real photos in place of the stand-ins in img/.
 # The photos are kept outside this repo. Point PHOTOS_DIR at them (default: ../kykys-grooming-photos).
 set -euo pipefail
 
