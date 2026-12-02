@@ -26,7 +26,6 @@ In order, top to bottom:
 - **Home visits.** Why a home visit is easier on a cat, and some of the suburbs she covers.
 - **Recent grooms.** Three photos from her Facebook page.
 - **A review** from a customer.
-- **Tips.** Two of her own videos, embedded from Facebook.
 - **Booking form.** Name, suburb, contact, pet, service, good days, notes.
 
 The wording is written in her voice, first person, and kept close to how she describes the
@@ -89,8 +88,7 @@ page she sees.
 
 ## Running it
 
-Open `index.html` in a browser. To test it the way it is served, which matters for the
-Facebook embeds:
+Open `index.html` in a browser, or serve the folder:
 
     npx serve .
 
@@ -107,6 +105,6 @@ not committed.
 
 ## Content and rights
 
-The code is mine. The business name, wording, review, videos and contact details belong to
+The code is mine. The business name, wording, review and contact details belong to
 KyKy's Grooming and come from its public Facebook page. They are here to show the draft as
 it was built and are not licensed for reuse.

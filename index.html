@@ -85,7 +85,7 @@
 
   /* What I do */
   .what { display: grid; grid-template-columns: 1.1fr .9fr; gap: 2.5rem; align-items: center; padding: 1rem 0 5rem; }
-  .what h2, .homes h2, .grooms h2, .videos h2, .book h2 { font-size: clamp(1.9rem, 4vw, 2.8rem); }
+  .what h2, .homes h2, .grooms h2, .book h2 { font-size: clamp(1.9rem, 4vw, 2.8rem); }
   .what .intro { margin-top: .8rem; color: var(--ink-soft); max-width: 46ch; }
   .jobs { list-style: none; padding: 0; margin: 1.6rem 0 0; display: grid; gap: .8rem; }
   .jobs li { display: grid; grid-template-columns: 44px 1fr; gap: .9rem; align-items: center; }
@@ -139,15 +139,6 @@
   .review blockquote:hover .face { transform: rotate(-10deg) translateY(-4px); }
 
   /* Videos */
-  .videos { padding: 5rem 0 1rem; }
-  .videos .sub { color: var(--ink-soft); margin-top: .6rem; max-width: 52ch; }
-  .vids { display: flex; flex-wrap: wrap; gap: 1.25rem; margin-top: 1.6rem; align-items: flex-start; }
-  .vid { width: min(100%, 320px); border: 3px solid var(--ink); border-radius: 22px; overflow: hidden; background: #000; transition: transform .3s; }
-  .vid:hover { transform: translateY(-4px) rotate(-1deg); }
-  .vid iframe { display: block; width: 100%; aspect-ratio: 3 / 4; border: 0; }
-  .vid.wide { width: min(100%, 560px); }
-  .vid.wide iframe { aspect-ratio: 16 / 9; }
-  .vid p { background: var(--milk); padding: .7rem .9rem; font-weight: 700; font-size: .95rem; }
 
   /* Booking */
   .book { padding: 7rem 0 4rem; }
@@ -182,9 +173,6 @@
     .shot { width: min(78vw, 280px); }
     .shot img { height: 230px; }
     .me { max-width: 300px; }
-    .vid { width: min(100%, 340px); margin-inline: auto; }
-    .vid.wide { width: 100%; }
-    .vids { justify-content: center; }
     form { grid-template-columns: 1fr; }
     .peek { width: 110px; top: -66px; }
     .logo { font-size: 1.2rem; }
@@ -321,21 +309,6 @@
       <p>"Kylie saw our little boy today who won't let us brush him so was a matted mess 😥 which broke our hearts. To say Kylie was brilliant with him is an understatement."</p>
       <cite>Fiona</cite>
     </blockquote>
-  </section>
-
-  <section class="wrap videos" id="videos">
-    <h2>Tips from me</h2>
-    <p class="sub">How to give your cat a tablet without the stress, plus a few vet nurse and groomer tricks that work.</p>
-    <div class="vids">
-      <div class="vid wide">
-        <iframe src="https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2F100052222826531%2Fvideos%2F1692509895418184%2F&show_text=false&width=560" title="Kylie shows how to give a cat a tablet without stress" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" allowfullscreen></iframe>
-        <p>Giving your cat a tablet, the easy way</p>
-      </div>
-      <div class="vid">
-        <iframe src="https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Freel%2F267482908832789%2F&show_text=false&width=320" title="A short video from KyKy's Grooming" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" allowfullscreen></iframe>
-        <p>From my Facebook page</p>
-      </div>
-    </div>
   </section>
 
   <section class="wrap book" id="book">
