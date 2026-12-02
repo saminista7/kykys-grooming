@@ -1,0 +1,462 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KyKy's Grooming | Cat grooming at home in Adelaide</title>
+<meta name="description" content="Kylie is a cat specialist who grooms cats and small dogs in your own home, anywhere in Adelaide. Washing, blow-drying, nail clipping, styling, vet nurse advice and animal reiki.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Sniglet:wght@400;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --milk: #FFF7FA;
+    --ink: #2E2A4F;
+    --ink-soft: #5B5680;
+    --strawberry: #F7B8C9;
+    --paw: #E9728F;
+    --paw-dark: #C9506F;
+    --bow: #D7263D;
+    --lilac: #CDBDF4;
+    --mint: #A8DCCB;
+    --butter: #FFE7A8;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--milk); color: var(--ink); font: 400 1.0625rem/1.65 "Nunito", system-ui, sans-serif; overflow-x: hidden; }
+  h1, h2, h3 { font-family: "Sniglet", "Nunito", sans-serif; font-weight: 800; line-height: 1.08; margin: 0; }
+  p { margin: 0; }
+  a { color: inherit; }
+  img { max-width: 100%; display: block; }
+  :focus-visible { outline: 3px solid var(--paw); outline-offset: 3px; border-radius: 10px; }
+  .wrap { width: min(1080px, 100% - 2.5rem); margin-inline: auto; position: relative; z-index: 1; }
+  section { scroll-margin-top: 1rem; }
+
+  /* The cat's ball of wool, unwinding down the margin as you scroll */
+  .yarn-layer { position: absolute; inset: 0 0 auto 0; pointer-events: none; z-index: 2; overflow: hidden; }
+  .yarn-layer svg { width: 100%; height: 100%; display: block; }
+  #thread { fill: none; stroke: var(--paw); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* Nav */
+  .nav { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.1rem 0; }
+  .logo { font-family: "Sniglet", sans-serif; font-size: 1.5rem; text-decoration: none; display: flex; align-items: center; gap: .5rem; white-space: nowrap; }
+  .logo svg { width: 40px; height: 40px; transition: transform .3s; }
+  .logo:hover svg { transform: rotate(-10deg) scale(1.08); }
+  .nav-call { white-space: nowrap; text-decoration: none; font-weight: 800; background: var(--ink); color: var(--milk); padding: .55rem 1rem; border-radius: 999px; transition: background .2s, transform .2s; }
+  .nav-call:hover { background: var(--paw-dark); transform: translateY(-2px); }
+
+  /* Buttons */
+  .btn { display: inline-flex; align-items: center; gap: .5rem; font: 800 1.08rem "Nunito", sans-serif; text-decoration: none; cursor: pointer; border: 3px solid var(--ink); border-radius: 999px; padding: .85rem 1.4rem; background: var(--paw); color: #fff; box-shadow: 0 6px 0 var(--ink); transition: transform .12s, box-shadow .12s, background .2s; }
+  .btn:hover { transform: translateY(2px); box-shadow: 0 4px 0 var(--ink); }
+  .btn:active { transform: translateY(6px); box-shadow: 0 0 0 var(--ink); }
+  .btn.light { background: #fff; color: var(--ink); }
+  .btn .paw-ico { width: 20px; height: 20px; transition: transform .25s; }
+  .btn:hover .paw-ico { transform: rotate(-20deg) scale(1.2); }
+
+  /* Hero */
+  .hero { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: center; padding: 2rem 0 4.5rem; }
+  .hero h1 { font-size: clamp(2.3rem, 5vw, 3.7rem); max-width: 14ch; }
+  .hero .lede { font-size: 1.2rem; color: var(--ink-soft); margin-top: 1.1rem; max-width: 36ch; }
+  .hero .actions { display: flex; flex-wrap: wrap; gap: .9rem 1rem; margin-top: 1.8rem; }
+  .cat-stage { position: relative; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .cat-stage svg { width: 100%; height: auto; display: block; }
+  .cat-stage .hint { text-align: center; font-weight: 700; color: var(--ink-soft); font-size: .95rem; margin-top: .25rem; }
+  .breath { transform-origin: 50% 85%; animation: breathe 3.6s ease-in-out infinite; }
+  .tail { transform-origin: 78% 72%; animation: swish 4.5s ease-in-out infinite; }
+  .zzz { animation: float 3.6s ease-in-out infinite; transition: opacity .3s; }
+  .zzz text { font-family: "Sniglet", sans-serif; fill: var(--ink-soft); }
+  .eyes-open, .heart { opacity: 0; transition: opacity .2s; }
+  .ear-l, .ear-r { transition: transform .25s; transform-box: fill-box; transform-origin: 50% 100%; }
+  .heart { transform-box: fill-box; transform-origin: 50% 100%; }
+  .cat-stage.awake .eyes-shut, .cat-stage.awake .zzz { opacity: 0; }
+  .cat-stage.awake .eyes-open { opacity: 1; }
+  .cat-stage.awake .ear-l { transform: rotate(-8deg) translateY(-4px); }
+  .cat-stage.awake .ear-r { transform: rotate(8deg) translateY(-4px); }
+  .cat-stage.awake .tail { animation: wag .35s ease-in-out infinite; }
+  .cat-stage.awake .heart { opacity: 1; animation: pop 1.2s ease-out infinite; }
+  .cat-stage.awake .bow { animation: bounce .5s ease-in-out 2; transform-box: fill-box; transform-origin: center; }
+  @keyframes breathe { 0%,100% { transform: scale(1,1); } 50% { transform: scale(1.015,1.04); } }
+  @keyframes swish { 0%,100% { transform: rotate(0); } 50% { transform: rotate(-7deg); } }
+  @keyframes wag { 0%,100% { transform: rotate(-10deg); } 50% { transform: rotate(8deg); } }
+  @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+  @keyframes pop { 0% { transform: translateY(6px) scale(.6); opacity: 0; } 30% { opacity: 1; } 100% { transform: translateY(-26px) scale(1.1); opacity: 0; } }
+  @keyframes bounce { 0%,100% { transform: scale(1); } 50% { transform: scale(1.25) rotate(6deg); } }
+
+  /* What I do */
+  .what { display: grid; grid-template-columns: 1.1fr .9fr; gap: 2.5rem; align-items: center; padding: 1rem 0 5rem; }
+  .what h2, .homes h2, .grooms h2, .videos h2, .book h2 { font-size: clamp(1.9rem, 4vw, 2.8rem); }
+  .what .intro { margin-top: .8rem; color: var(--ink-soft); max-width: 46ch; }
+  .jobs { list-style: none; padding: 0; margin: 1.6rem 0 0; display: grid; gap: .8rem; }
+  .jobs li { display: grid; grid-template-columns: 44px 1fr; gap: .9rem; align-items: center; }
+  .jobs .ico { width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; border: 2.5px solid var(--ink); transition: transform .25s; }
+  .jobs li:hover .ico { transform: rotate(-8deg) scale(1.08); }
+  .jobs li:nth-child(1) .ico { background: var(--strawberry); }
+  .jobs li:nth-child(2) .ico { background: var(--butter); }
+  .jobs li:nth-child(3) .ico { background: var(--lilac); }
+  .jobs li:nth-child(4) .ico { background: var(--mint); }
+  .jobs li:nth-child(5) .ico { background: #fff; }
+  .jobs .ico svg { width: 24px; height: 24px; }
+  .jobs b { display: block; font-size: 1.08rem; }
+  .jobs span { color: var(--ink-soft); font-size: .98rem; }
+  .me { position: relative; }
+  .me { background: #fff; padding: 12px 12px 46px; border-radius: 6px; box-shadow: 0 10px 24px rgba(46,42,79,.16); transform: rotate(2.5deg); transition: transform .35s; max-width: 360px; justify-self: center; }
+  .me img { width: 100%; height: auto; aspect-ratio: 1 / 1; object-position: 50% 30%; object-fit: cover; border-radius: 3px; filter: saturate(1.08) contrast(1.04) sepia(.08); }
+  .me:hover { transform: rotate(0) translateY(-4px); }
+  .me figcaption { position: absolute; left: 0; right: 0; bottom: 10px; text-align: center; font-family: "Sniglet", sans-serif; font-size: 1.2rem; }
+
+  /* Home visits */
+  .homes { background: var(--lilac); border-radius: 44px; padding: clamp(1.75rem, 5vw, 3.5rem); display: grid; grid-template-columns: .85fr 1.15fr; gap: 2rem; align-items: center; }
+  .homes p { margin-top: .9rem; max-width: 46ch; }
+  .suburbs { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.3rem; padding: 0; list-style: none; }
+  .suburbs li { background: var(--milk); border-radius: 12px; padding: .3rem .75rem; font-weight: 700; font-size: .95rem; transition: transform .2s; }
+  .suburbs li:hover { transform: translateY(-3px) rotate(-2deg); }
+  .suburbs li.more { background: var(--ink); color: var(--milk); }
+  .van { width: 100%; height: auto; transition: transform .4s; }
+  .homes:hover .van { transform: translateX(10px); }
+
+  /* Recent grooms */
+  .grooms { padding: 5.5rem 0 1rem; }
+  .grooms .sub { color: var(--ink-soft); margin-top: .6rem; }
+  .gallery { display: flex; flex-wrap: wrap; justify-content: center; gap: 2rem 2.2rem; margin-top: 2.2rem; }
+  .shot { margin: 0; position: relative; width: 260px; background: #fff; padding: 10px 10px 0; border-radius: 6px; box-shadow: 0 10px 24px rgba(46,42,79,.16); transform: rotate(-3deg); transition: transform .35s; }
+  .shot:nth-child(2) { transform: rotate(2.5deg) translateY(14px); }
+  .shot:nth-child(3) { transform: rotate(-1.5deg); }
+  .shot:hover { transform: rotate(0) translateY(-6px) !important; }
+  .shot img { width: 100%; height: 250px; object-fit: cover; border-radius: 3px; filter: saturate(1.08) contrast(1.04) sepia(.08); }
+  .shot:nth-child(1) img { object-position: 60% 50%; }
+  .shot:nth-child(2) img { object-position: 50% 20%; }
+  .shot figcaption { padding: .6rem .2rem .8rem; text-align: center; font-family: "Sniglet", sans-serif; font-size: 1.02rem; line-height: 1.25; }
+  .shot .pawprint { position: absolute; right: 18px; top: 18px; width: 34px; opacity: 0; transform: scale(.4) rotate(-20deg); transition: .3s; }
+  .shot:hover .pawprint { opacity: 1; transform: scale(1) rotate(-10deg); }
+
+  /* Review */
+  .review { padding: 4.5rem 0 1rem; }
+  .review blockquote { margin: 0; background: #fff; border: 3px solid var(--ink); border-radius: 36px; padding: clamp(1.5rem, 4vw, 2.6rem); position: relative; }
+  .review blockquote p { font-size: clamp(1.15rem, 2.4vw, 1.45rem); line-height: 1.5; max-width: 60ch; }
+  .review cite { display: block; margin-top: 1rem; font-style: normal; font-weight: 800; color: var(--ink-soft); }
+  .review .face { position: absolute; width: 84px; right: 22px; top: -52px; transition: transform .3s; }
+  .review blockquote:hover .face { transform: rotate(-10deg) translateY(-4px); }
+
+  /* Videos */
+  .videos { padding: 5rem 0 1rem; }
+  .videos .sub { color: var(--ink-soft); margin-top: .6rem; max-width: 52ch; }
+  .vids { display: flex; flex-wrap: wrap; gap: 1.25rem; margin-top: 1.6rem; align-items: flex-start; }
+  .vid { width: min(100%, 320px); border: 3px solid var(--ink); border-radius: 22px; overflow: hidden; background: #000; transition: transform .3s; }
+  .vid:hover { transform: translateY(-4px) rotate(-1deg); }
+  .vid iframe { display: block; width: 100%; aspect-ratio: 3 / 4; border: 0; }
+  .vid.wide { width: min(100%, 560px); }
+  .vid.wide iframe { aspect-ratio: 16 / 9; }
+  .vid p { background: var(--milk); padding: .7rem .9rem; font-weight: 700; font-size: .95rem; }
+
+  /* Booking */
+  .book { padding: 7rem 0 4rem; }
+  .book-box { background: var(--ink); color: var(--milk); border-radius: 44px; padding: clamp(1.75rem, 5vw, 3.25rem); position: relative; }
+  .peek { position: absolute; width: 140px; top: -82px; left: 8%; }
+  .peek .pupil { transition: transform .2s; }
+  .book .sub { margin-top: .7rem; color: #D9D4F5; max-width: 52ch; }
+  .book .sub a { color: #fff; font-weight: 800; }
+  form { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem 1.25rem; margin-top: 1.8rem; }
+  label { display: grid; gap: .35rem; font-weight: 700; }
+  label.full { grid-column: 1 / -1; }
+  input, select, textarea { font: inherit; color: var(--ink); background: var(--milk); border: 3px solid transparent; border-radius: 16px; padding: .75rem .9rem; width: 100%; }
+  input:focus, select:focus, textarea:focus { border-color: var(--strawberry); outline: none; }
+  textarea { min-height: 110px; resize: vertical; }
+  .send-row { grid-column: 1 / -1; display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; margin-top: .4rem; }
+  .send-row .btn { box-shadow: 0 6px 0 #000; border-color: #000; }
+  .form-note { color: #D9D4F5; font-size: .95rem; }
+  .sent { display: none; background: var(--mint); color: var(--ink); border-radius: 16px; padding: 1rem 1.2rem; font-weight: 700; grid-column: 1 / -1; }
+
+  footer { padding: 2rem 0 3rem; color: var(--ink-soft); }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 1rem 2rem; justify-content: space-between; }
+  footer a { font-weight: 800; color: var(--ink); }
+  .draft { font-size: .9rem; }
+
+  /* Phones */
+  @media (max-width: 820px) {
+    .hero, .what, .homes { grid-template-columns: 1fr; }
+    .hero { padding-top: .5rem; gap: 1rem; }
+    .cat-stage { max-width: 380px; margin: 0 auto; order: -1; }
+    .hero .actions .btn { flex: 1 1 100%; justify-content: center; }
+    .me { max-width: 420px; margin: 0 auto; }
+    .shot { width: min(78vw, 280px); }
+    .shot img { height: 230px; }
+    .me { max-width: 300px; }
+    .vid { width: min(100%, 340px); margin-inline: auto; }
+    .vid.wide { width: 100%; }
+    .vids { justify-content: center; }
+    form { grid-template-columns: 1fr; }
+    .peek { width: 110px; top: -66px; }
+    .logo { font-size: 1.2rem; }
+    .logo svg { width: 32px; height: 32px; }
+    .nav-call { padding: .5rem .85rem; font-size: .92rem; }
+    .homes { border-radius: 32px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    html { scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body>
+
+<div class="yarn-layer" aria-hidden="true">
+  <svg id="yarnSvg" preserveAspectRatio="none">
+    <path id="thread" d=""/>
+    <g id="ball">
+      <circle r="22" fill="#E9728F"/>
+      <path d="M-18 -8 Q0 -22 18 -8 M-21 4 Q0 -10 21 4 M-16 14 Q0 2 16 14 M-6 -21 Q8 0 -4 21" stroke="#fff" stroke-width="2.5" fill="none" opacity=".75"/>
+    </g>
+  </svg>
+</div>
+
+<header class="wrap nav">
+  <a class="logo" href="#top" aria-label="KyKy's Grooming home">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 17 L11 4 L19 12 Z M32 17 L29 4 L21 12 Z" fill="#5E5A82"/><circle cx="20" cy="21" r="13" fill="#5E5A82"/><circle cx="15" cy="19" r="2.4" fill="#FFE7A8"/><circle cx="25" cy="19" r="2.4" fill="#FFE7A8"/><path d="M13 33 L20 30 L27 33 L27 28 L20 31 L13 28 Z" fill="#D7263D"/><circle cx="20" cy="30.5" r="1.8" fill="#A81C2F"/></svg>
+    KyKy's Grooming
+  </a>
+  <a class="nav-call" href="tel:+61427079981">Call 0427 079 981</a>
+</header>
+
+<main id="top">
+  <section class="wrap hero" id="hero">
+    <div>
+      <h1>Hi, I'm Kylie. I groom cats in their own home.</h1>
+      <p class="lede">Cats and small dogs, anywhere in Adelaide. I'm a cat specialist, I give veterinary nurse advice, and I use my own calming remedies. Your cat stays home, and I bring everything with me.</p>
+      <div class="actions">
+        <a class="btn" href="#book"><svg class="paw-ico" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="15" rx="5" ry="4" fill="#fff"/><circle cx="6.5" cy="10" r="2.2" fill="#fff"/><circle cx="10" cy="7" r="2.2" fill="#fff"/><circle cx="14" cy="7" r="2.2" fill="#fff"/><circle cx="17.5" cy="10" r="2.2" fill="#fff"/></svg>Book a home visit</a>
+        <a class="btn light" href="tel:+61427079981">Call or text me</a>
+      </div>
+    </div>
+
+    <div class="cat-stage" id="catStage" role="button" tabindex="0" aria-label="Wake the cat up">
+      <svg viewBox="0 0 420 340" aria-hidden="true">
+        <ellipse cx="210" cy="290" rx="185" ry="38" fill="#F7B8C9"/>
+        <ellipse cx="210" cy="282" rx="185" ry="34" fill="#FBD0DC"/>
+        <g class="breath">
+          <g class="tail"><path d="M318 262 C380 250 392 196 352 182 C330 176 322 196 338 204" stroke="#5E5A82" stroke-width="26" fill="none" stroke-linecap="round"/></g>
+          <ellipse cx="225" cy="232" rx="125" ry="70" fill="#5E5A82"/>
+          <ellipse cx="240" cy="246" rx="80" ry="34" fill="#77739C"/>
+          <g class="ear-l"><path d="M140 176 L150 128 L182 160 Z" fill="#5E5A82"/><path d="M150 168 L155 142 L172 160 Z" fill="#F7B8C9"/></g>
+          <g class="ear-r"><path d="M214 160 L232 118 L250 162 Z" fill="#5E5A82"/><path d="M224 156 L232 134 L241 158 Z" fill="#F7B8C9"/></g>
+          <ellipse cx="196" cy="206" rx="66" ry="54" fill="#5E5A82"/>
+          <g class="eyes-shut">
+            <path d="M162 206 Q172 214 182 206" stroke="#1E1B38" stroke-width="4" fill="none" stroke-linecap="round"/>
+            <path d="M206 206 Q216 214 226 206" stroke="#1E1B38" stroke-width="4" fill="none" stroke-linecap="round"/>
+          </g>
+          <g class="eyes-open">
+            <ellipse cx="172" cy="204" rx="11" ry="12" fill="#FFD84D"/><ellipse cx="172" cy="205" rx="4" ry="9" fill="#1E1B38"/><circle cx="175" cy="200" r="2.4" fill="#fff"/>
+            <ellipse cx="216" cy="204" rx="11" ry="12" fill="#FFD84D"/><ellipse cx="216" cy="205" rx="4" ry="9" fill="#1E1B38"/><circle cx="219" cy="200" r="2.4" fill="#fff"/>
+          </g>
+          <ellipse cx="160" cy="226" rx="10" ry="6" fill="#F7B8C9" opacity=".85"/>
+          <ellipse cx="230" cy="226" rx="10" ry="6" fill="#F7B8C9" opacity=".85"/>
+          <path d="M190 222 L198 222 L194 227 Z" fill="#E9728F"/>
+          <path d="M194 227 Q188 234 183 231 M194 227 Q200 234 205 231" stroke="#1E1B38" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          <path d="M150 228 L118 224 M150 234 L120 238 M240 228 L272 224 M240 234 L270 238" stroke="#E6E3F5" stroke-width="2" stroke-linecap="round" opacity=".7"/>
+          <g class="bow"><path d="M168 256 L194 248 L220 256 L220 240 L194 248 L168 240 Z" fill="#D7263D"/><circle cx="194" cy="248" r="6" fill="#A81C2F"/></g>
+          <ellipse cx="150" cy="270" rx="34" ry="16" fill="#77739C"/>
+          <ellipse cx="226" cy="276" rx="34" ry="16" fill="#77739C"/>
+        </g>
+        <g class="zzz"><text x="270" y="120" font-size="34">z</text><text x="300" y="88" font-size="26">z</text><text x="324" y="62" font-size="20">z</text></g>
+        <path class="heart" d="M262 132 C262 122 276 120 278 130 C280 120 294 122 294 132 C294 142 278 150 278 154 C278 150 262 142 262 132 Z" fill="#E9728F"/>
+      </svg>
+    </div>
+  </section>
+
+  <section class="wrap what" id="what">
+    <div>
+      <h2>What I do</h2>
+      <p class="intro">Every cat is different, so I go at their pace. Shy, older and matted cats are all fine.</p>
+      <ul class="jobs">
+        <li><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10c0-3 2.5-5 6-5s6 2 6 5v1H6z" fill="#2E2A4F"/><path d="M8 14v1M12 14v2M16 14v1M10 17v1M14 17v1" stroke="#2E2A4F" stroke-width="2" stroke-linecap="round"/></svg></span><div><b>Washing and blow-drying</b><span>For cats and small dogs.</span></div></li>
+        <li><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 L13 11 M8 19 L16 11" stroke="#2E2A4F" stroke-width="2.4" stroke-linecap="round"/><circle cx="16" cy="8" r="3" fill="none" stroke="#2E2A4F" stroke-width="2.2"/></svg></span><div><b>Nail clipping</b><span>Quick and calm.</span></div></li>
+        <li><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="7" r="3" fill="none" stroke="#2E2A4F" stroke-width="2.2"/><circle cx="7" cy="17" r="3" fill="none" stroke="#2E2A4F" stroke-width="2.2"/><path d="M9.5 8.5 L20 16 M9.5 15.5 L20 8" stroke="#2E2A4F" stroke-width="2.2" stroke-linecap="round"/></svg></span><div><b>Grooming to the style you want</b><span>Lion cuts, tidy-ups, and getting rid of mats.</span></div></li>
+        <li><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4h4v6h6v4h-6v6h-4v-6H4v-4h6z" fill="#2E2A4F"/></svg></span><div><b>Veterinary nurse advice</b><span>Ask me anything while I'm there.</span></div></li>
+        <li><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20 C5 15 3 11 5.5 8 C7.5 5.6 10.5 6.4 12 8.6 C13.5 6.4 16.5 5.6 18.5 8 C21 11 19 15 12 20 Z" fill="#E9728F"/></svg></span><div><b>Animal reiki</b><span>If your baby needs some healing.</span></div></li>
+      </ul>
+    </div>
+    <figure class="me">
+      <img src="img/kylie-grooming.jpg" width="548" height="564" alt="Kylie trimming a ginger Maine Coon cat with clippers" loading="lazy">
+      <figcaption>Me at work</figcaption>
+    </figure>
+  </section>
+
+  <section class="wrap" id="homes">
+    <div class="homes">
+      <svg class="van" viewBox="0 0 400 230" role="img" aria-label="Kylie's car with a grey cat looking out of the window">
+        <rect x="30" y="70" width="290" height="110" rx="26" fill="#FFF7FA" stroke="#2E2A4F" stroke-width="5"/>
+        <path d="M320 100 L360 120 Q372 128 372 142 L372 180 L320 180 Z" fill="#FFF7FA" stroke="#2E2A4F" stroke-width="5" stroke-linejoin="round"/>
+        <rect x="248" y="88" width="56" height="40" rx="10" fill="#A8DCCB" stroke="#2E2A4F" stroke-width="4"/>
+        <path d="M258 122 L262 102 L272 114 Z M294 122 L290 102 L280 114 Z" fill="#5E5A82"/>
+        <circle cx="276" cy="124" r="15" fill="#5E5A82"/>
+        <circle cx="270" cy="122" r="2.5" fill="#FFD84D"/><circle cx="282" cy="122" r="2.5" fill="#FFD84D"/>
+        <text x="56" y="134" font-family="Sniglet, sans-serif" font-size="30" fill="#2E2A4F">KyKy's</text>
+        <text x="58" y="162" font-family="Nunito, sans-serif" font-weight="800" font-size="17" fill="#E9728F">cat grooming</text>
+        <circle cx="100" cy="184" r="24" fill="#2E2A4F"/><circle cx="100" cy="184" r="9" fill="#CDBDF4"/>
+        <circle cx="300" cy="184" r="24" fill="#2E2A4F"/><circle cx="300" cy="184" r="9" fill="#CDBDF4"/>
+      </svg>
+      <div>
+        <h2>Home visits all over Adelaide</h2>
+        <p>No carrier, no car trip, no strange waiting room. Your cat stays in their favourite spot and I come to your door with everything I need.</p>
+        <ul class="suburbs" aria-label="Some of the areas I visit">
+          <li>Salisbury</li><li>Golden Grove</li><li>Para Hills</li><li>Gawler South</li><li class="more">and all over Adelaide</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap grooms" id="grooms">
+    <h2>Some recent grooms</h2>
+    <p class="sub">A few from my Facebook page.</p>
+    <div class="gallery">
+      <figure class="shot"><img src="img/maine-coon-lion-cut.jpg" width="1080" height="598" alt="A long-haired tabby cat with a fresh lion cut" loading="lazy"><svg class="pawprint" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="15" rx="5" ry="4" fill="#E9728F"/><circle cx="6.5" cy="10" r="2.2" fill="#E9728F"/><circle cx="10" cy="7" r="2.2" fill="#E9728F"/><circle cx="14" cy="7" r="2.2" fill="#E9728F"/><circle cx="17.5" cy="10" r="2.2" fill="#E9728F"/></svg><figcaption>A lion cut, fluffy tail kept on</figcaption></figure>
+      <figure class="shot"><img src="img/ginger-lion-cut.jpg" width="540" height="1032" alt="A ginger cat after a lion cut, sitting on a pink cat tree" loading="lazy"><svg class="pawprint" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="15" rx="5" ry="4" fill="#E9728F"/><circle cx="6.5" cy="10" r="2.2" fill="#E9728F"/><circle cx="10" cy="7" r="2.2" fill="#E9728F"/><circle cx="14" cy="7" r="2.2" fill="#E9728F"/><circle cx="17.5" cy="10" r="2.2" fill="#E9728F"/></svg><figcaption>A ginger boy after his cut</figcaption></figure>
+      <figure class="shot"><img src="img/van-wheel.jpg" width="700" height="631" alt="KyKy's Cat Grooming spare-wheel cover with a grey cat in a red bow tie" loading="lazy"><svg class="pawprint" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="15" rx="5" ry="4" fill="#E9728F"/><circle cx="6.5" cy="10" r="2.2" fill="#E9728F"/><circle cx="10" cy="7" r="2.2" fill="#E9728F"/><circle cx="14" cy="7" r="2.2" fill="#E9728F"/><circle cx="17.5" cy="10" r="2.2" fill="#E9728F"/></svg><figcaption>Spot my car around Adelaide</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="wrap review" id="review">
+    <blockquote>
+      <svg class="face" viewBox="0 0 96 96" aria-hidden="true"><path d="M20 44 L28 12 L46 34 Z M76 44 L68 12 L50 34 Z" fill="#5E5A82"/><circle cx="48" cy="56" r="32" fill="#5E5A82"/><ellipse cx="37" cy="52" rx="6" ry="7" fill="#FFD84D"/><ellipse cx="59" cy="52" rx="6" ry="7" fill="#FFD84D"/><ellipse cx="37" cy="53" rx="2.4" ry="5.5" fill="#1E1B38"/><ellipse cx="59" cy="53" rx="2.4" ry="5.5" fill="#1E1B38"/><path d="M44 64 L52 64 L48 68 Z" fill="#E9728F"/><path d="M34 80 L48 75 L62 80 L62 71 L48 75 L34 71 Z" fill="#D7263D"/></svg>
+      <p>"Kylie saw our little boy today who won't let us brush him so was a matted mess 😥 which broke our hearts. To say Kylie was brilliant with him is an understatement."</p>
+      <cite>Fiona</cite>
+    </blockquote>
+  </section>
+
+  <section class="wrap videos" id="videos">
+    <h2>Tips from me</h2>
+    <p class="sub">How to give your cat a tablet without the stress, plus a few vet nurse and groomer tricks that work.</p>
+    <div class="vids">
+      <div class="vid wide">
+        <iframe src="https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2F100052222826531%2Fvideos%2F1692509895418184%2F&show_text=false&width=560" title="Kylie shows how to give a cat a tablet without stress" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" allowfullscreen></iframe>
+        <p>Giving your cat a tablet, the easy way</p>
+      </div>
+      <div class="vid">
+        <iframe src="https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Freel%2F267482908832789%2F&show_text=false&width=320" title="A short video from KyKy's Grooming" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" allowfullscreen></iframe>
+        <p>From my Facebook page</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap book" id="book">
+    <div class="book-box">
+      <svg class="peek" viewBox="0 0 150 100" aria-hidden="true"><path d="M22 70 L32 18 L62 52 Z M128 70 L118 18 L88 52 Z" fill="#5E5A82"/><path d="M30 58 L35 32 L52 52 Z M120 58 L115 32 L98 52 Z" fill="#F7B8C9"/><ellipse cx="75" cy="90" rx="62" ry="46" fill="#5E5A82"/><ellipse cx="54" cy="80" rx="9" ry="10" fill="#FFD84D"/><ellipse cx="96" cy="80" rx="9" ry="10" fill="#FFD84D"/><g class="pupil"><ellipse cx="54" cy="81" rx="3.5" ry="7.5" fill="#1E1B38"/><ellipse cx="96" cy="81" rx="3.5" ry="7.5" fill="#1E1B38"/></g></svg>
+      <h2 id="book-title">Book a home visit</h2>
+      <p class="sub">Tell me a bit about your cat and where you live, and I'll get back to you to sort out a time. Prefer to talk? Call or text <a href="tel:+61427079981">0427 079 981</a>.</p>
+      <form id="bookForm" aria-labelledby="book-title">
+        <label>Your name<input name="name" autocomplete="name" required></label>
+        <label>Suburb<input name="suburb" autocomplete="address-level2" required></label>
+        <label>Phone or email<input name="contact" required></label>
+        <label>Your pet
+          <select name="pet"><option>Cat</option><option>More than one cat</option><option>Small dog</option><option>Cat and dog</option></select>
+        </label>
+        <label>What would you like?
+          <select name="service"><option>Wash and blow-dry</option><option>Nail clipping</option><option>A cut or style</option><option>Animal reiki</option><option>Not sure yet</option></select>
+        </label>
+        <label>Good days for you<input name="days"></label>
+        <label class="full">Anything I should know about your cat?<textarea name="notes" placeholder="e.g. shy, older, matted, hates the dryer"></textarea></label>
+        <div class="send-row">
+          <button class="btn" type="submit"><svg class="paw-ico" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="15" rx="5" ry="4" fill="#fff"/><circle cx="6.5" cy="10" r="2.2" fill="#fff"/><circle cx="10" cy="7" r="2.2" fill="#fff"/><circle cx="14" cy="7" r="2.2" fill="#fff"/><circle cx="17.5" cy="10" r="2.2" fill="#fff"/></svg>Send to Kylie</button>
+          <span class="form-note">This opens an email to me with your details filled in.</span>
+        </div>
+        <p class="sent" id="sentMsg" role="status">Your email is ready to send. I'll reply to arrange your visit.</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>KyKy's Grooming, cat grooming at home across Adelaide.<br>Call or text <a href="tel:+61427079981">0427 079 981</a>, email <a href="mailto:kykykyles@gmail.com">kykykyles@gmail.com</a>, or find me on <a href="https://www.facebook.com/kykykyles" target="_blank" rel="noopener">Facebook</a>.</p>
+    <p class="draft">Draft website for Kylie to review.</p>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const svg = document.getElementById('yarnSvg');
+  const thread = document.getElementById('thread');
+  const ball = document.getElementById('ball');
+  const layer = svg.parentElement;
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let length = 0;
+
+  // The ball starts at the sleeping cat's paws and unwinds down the right margin to the booking box.
+  function buildPath() {
+    const W = document.documentElement.clientWidth;
+    layer.style.height = '0px';
+    const H = document.documentElement.scrollHeight;
+    layer.style.height = H + 'px';
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    const box = el => { const r = el.getBoundingClientRect(); return { x: r.left + window.scrollX, y: r.top + window.scrollY, w: r.width, h: r.height }; };
+    const cat = box(document.querySelector('.cat-stage svg'));
+    const bookBox = box(document.querySelector('.book-box'));
+    const wrap = box(document.querySelector('main .wrap'));
+    const wrapRight = wrap.x + wrap.w;
+    const gutter = W - wrapRight;
+    const gx = gutter >= 36 ? wrapRight + gutter / 2 : W - 8;
+    const start = { x: cat.x + cat.w * 0.30, y: cat.y + cat.h * 0.86 };
+    const end = { x: bookBox.x + bookBox.w - 70, y: bookBox.y - 2 };
+    let d = `M ${start.x} ${start.y} C ${start.x + 80} ${start.y + 70}, ${gx} ${start.y - 40}, ${gx} ${start.y + 90}`;
+    let y = start.y + 90, k = 0;
+    const step = 260, wob = Math.min(22, Math.max(5, gutter / 4));
+    while (y + step < end.y - 120) {
+      const ny = y + step, dir = k % 2 ? 1 : -1;
+      d += ` C ${gx + dir * wob} ${y + step * 0.35}, ${gx - dir * wob} ${y + step * 0.65}, ${gx} ${ny}`;
+      if (k % 3 === 1) d += ` c ${-wob * 1.4} 18 ${-wob * 0.6} -34 0 -16 s ${wob * 0.4} 30 0 34`;
+      y = ny + (k % 3 === 1 ? 18 : 0); k++;
+    }
+    d += ` C ${gx} ${end.y - 60}, ${end.x + 40} ${end.y - 70}, ${end.x} ${end.y - 14}`;
+    thread.setAttribute('d', d);
+    length = thread.getTotalLength();
+    thread.style.strokeDasharray = length;
+    update();
+  }
+  function update() {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    const p = reduce ? 1 : Math.min(1, Math.max(0, window.scrollY / Math.max(1, max) * 1.05));
+    thread.style.strokeDashoffset = length * (1 - p);
+    const pt = thread.getPointAtLength(length * p);
+    ball.setAttribute('transform', `translate(${pt.x} ${pt.y - 6}) rotate(${p * 900}) scale(${1 - p * 0.5})`);
+  }
+  let ticking = false;
+  window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { update(); ticking = false; }); } }, { passive: true });
+  window.addEventListener('resize', () => requestAnimationFrame(buildPath));
+  window.addEventListener('load', buildPath);
+  if (document.fonts) document.fonts.ready.then(buildPath);
+  document.querySelectorAll('img').forEach(i => i.addEventListener('load', buildPath));
+  buildPath();
+
+  // The hero cat wakes up when you hover over it or tap it.
+  const stage = document.getElementById('catStage');
+  let sleepTimer;
+  const wake = () => { stage.classList.add('awake'); clearTimeout(sleepTimer); };
+  const nap = (ms = 0) => { clearTimeout(sleepTimer); sleepTimer = setTimeout(() => stage.classList.remove('awake'), ms); };
+  stage.addEventListener('mouseenter', wake);
+  stage.addEventListener('mouseleave', () => nap(400));
+  stage.addEventListener('click', () => { wake(); nap(2200); });
+  stage.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); wake(); nap(2200); } });
+
+  // The peeking cat looks at whichever field you're typing in.
+  const pupils = document.querySelector('.peek .pupil');
+  document.querySelectorAll('#bookForm input, #bookForm select, #bookForm textarea').forEach(el => {
+    el.addEventListener('focus', () => {
+      const r = el.getBoundingClientRect(), p = document.querySelector('.peek').getBoundingClientRect();
+      const dx = Math.max(-4, Math.min(4, (r.left + r.width / 2 - (p.left + p.width / 2)) / 80));
+      pupils.style.transform = `translate(${dx}px, 3px)`;
+    });
+    el.addEventListener('blur', () => { pupils.style.transform = ''; });
+  });
+
+  // Booking request: opens a pre-filled email to Kylie.
+  document.getElementById('bookForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const f = new FormData(e.target);
+    const body = [`Name: ${f.get('name')}`, `Suburb: ${f.get('suburb')}`, `Phone or email: ${f.get('contact')}`, `Pet: ${f.get('pet')}`, `Wanted: ${f.get('service')}`, `Good days: ${f.get('days') || '-'}`, '', `About my pet: ${f.get('notes') || '-'}`].join('\n');
+    location.href = `mailto:kykykyles@gmail.com?subject=${encodeURIComponent('Home visit request from ' + f.get('name'))}&body=${encodeURIComponent(body)}`;
+    document.getElementById('sentMsg').style.display = 'block';
+  });
+})();
+</script>
+</body>
+</html>
