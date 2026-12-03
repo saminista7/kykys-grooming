@@ -12,7 +12,7 @@ if ! ls "$photos"/*.jpg >/dev/null 2>&1; then
 fi
 
 build="$(mktemp -d)"
-trap 'rm -rf "$build"' EXIT
+trap 'cd "$here"; rm -rf "$build"' EXIT
 
 cp -r "$here/index.html" "$here/favicon.svg" "$here/img" "$here/.vercel" "$build/"
 cp "$photos"/*.jpg "$build/img/"
